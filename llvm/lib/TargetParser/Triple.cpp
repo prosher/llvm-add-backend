@@ -82,6 +82,7 @@ StringRef Triple::getArchTypeName(ArchType Kind) {
   case wasm64:         return "wasm64";
   case x86:            return "i386";
   case x86_64:         return "x86_64";
+  case xarch:          return "xarch";
   case xcore:          return "xcore";
   case xtensa:         return "xtensa";
   }
@@ -210,6 +211,8 @@ StringRef Triple::getArchTypePrefix(ArchType Kind) {
 
   case x86:
   case x86_64:      return "x86";
+
+  case xarch:       return "xarch";
 
   case xcore:       return "xcore";
 
@@ -485,6 +488,7 @@ Triple::ArchType Triple::getArchTypeForLLVMName(StringRef Name) {
     .Case("loongarch32", loongarch32)
     .Case("loongarch64", loongarch64)
     .Case("dxil", dxil)
+    .Case("xarch", xarch)
     .Case("xtensa", xtensa)
     .Default(UnknownArch);
 }
@@ -631,6 +635,7 @@ static Triple::ArchType parseArch(StringRef ArchName) {
           .Cases("dxil", "dxilv1.0", "dxilv1.1", "dxilv1.2", "dxilv1.3",
                  "dxilv1.4", "dxilv1.5", "dxilv1.6", "dxilv1.7", "dxilv1.8",
                  Triple::dxil)
+          .Case("xarch", Triple::xarch)
           .Case("xtensa", Triple::xtensa)
           .Default(Triple::UnknownArch);
 
@@ -971,6 +976,7 @@ static Triple::ObjectFormatType getDefaultFormat(const Triple &T) {
   case Triple::tcele:
   case Triple::thumbeb:
   case Triple::ve:
+  case Triple::xarch:
   case Triple::xcore:
   case Triple::xtensa:
     return Triple::ELF;
@@ -1681,6 +1687,7 @@ unsigned Triple::getArchPointerBitWidth(llvm::Triple::ArchType Arch) {
   case llvm::Triple::x86:
   case llvm::Triple::xcore:
   case llvm::Triple::xtensa:
+  case llvm::Triple::xarch:
     return 32;
 
   case llvm::Triple::aarch64:
@@ -1788,6 +1795,7 @@ Triple Triple::get32BitArchVariant() const {
   case Triple::thumb:
   case Triple::thumbeb:
   case Triple::wasm32:
+    
   case Triple::x86:
   case Triple::xcore:
   case Triple::xtensa:
@@ -1840,6 +1848,7 @@ Triple Triple::get64BitArchVariant() const {
   case Triple::sparcel:
   case Triple::tce:
   case Triple::tcele:
+  case Triple::xarch:
   case Triple::xcore:
   case Triple::xtensa:
     T.setArch(UnknownArch);
@@ -1937,6 +1946,7 @@ Triple Triple::getBigEndianArchVariant() const {
   case Triple::wasm64:
   case Triple::x86:
   case Triple::x86_64:
+  case Triple::xarch:
   case Triple::xcore:
   case Triple::ve:
   case Triple::csky:
@@ -2048,6 +2058,7 @@ bool Triple::isLittleEndian() const {
   case Triple::wasm64:
   case Triple::x86:
   case Triple::x86_64:
+  case Triple::xarch:
   case Triple::xcore:
   case Triple::xtensa:
     return true;
