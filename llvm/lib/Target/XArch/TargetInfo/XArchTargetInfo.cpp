@@ -1,6 +1,7 @@
 #include "TargetInfo/XArchTargetInfo.h"
 #include "XArch.h"
 #include "llvm/MC/TargetRegistry.h"
+
 using namespace llvm;
 
 Target &llvm::getTheXArchTarget() {

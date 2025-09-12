@@ -1,5 +1,6 @@
 add_llvm_component_library(LLVMXArchDesc
   XArchMCTargetDesc.cpp
+  XArchMCAsmInfo.cpp
 
   LINK_COMPONENTS
   MC

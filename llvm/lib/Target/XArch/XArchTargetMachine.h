@@ -2,7 +2,6 @@
 #define LLVM_LIB_TARGET_XARCH_XARCHTARGETMACHINE_H
 
 #include "llvm/CodeGen/CodeGenTargetMachineImpl.h"
-#include "llvm/Target/TargetMachine.h"
 #include <optional>
 
 namespace llvm {
@@ -17,6 +16,6 @@ public:
                      std::optional<CodeModel::Model> CM, CodeGenOptLevel OL,
                      bool JIT);
 };
-} // end namespace llvm
+} // namespace llvm
 
 #endif // LLVM_LIB_TARGET_XARCH_XARCHTARGETMACHINE_H
