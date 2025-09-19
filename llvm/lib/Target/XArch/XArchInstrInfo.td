@@ -2,7 +2,7 @@
 // XArch profiles and nodes
 //===----------------------------------------------------------------------===//
 
-def xarch_ret      : SDNode<"XarchISD::RET", SDTNone,
+def xarch_ret      : SDNode<"XArchISD::RET", SDTNone,
                             [SDNPHasChain, SDNPOptInGlue, SDNPVariadic]>;
 
 //===----------------------------------------------------------------------===//

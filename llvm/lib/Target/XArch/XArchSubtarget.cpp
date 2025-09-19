@@ -1,5 +1,5 @@
-#include "XArch.h"
 #include "XArchSubtarget.h"
+#include "XArch.h"
 #include "llvm/Target/TargetMachine.h"
 
 using namespace llvm;
@@ -10,8 +10,8 @@ using namespace llvm;
 #define GET_SUBTARGETINFO_CTOR
 #include "XArchGenSubtargetInfo.inc"
 
-XArchSubtarget::XArchSubtarget(StringRef CPU, StringRef TuneCPU, StringRef FS,
+XArchSubtarget::XArchSubtarget(const Triple &TT, StringRef CPU, StringRef FS,
                                const TargetMachine &TM)
-    : XArchGenSubtargetInfo(TM.getTargetTriple(), CPU, TuneCPU, FS) {
-  XARCH_DUMP_CYAN
+    : XArchGenSubtargetInfo(TT, CPU, CPU, FS), TL(TM, *this) {
+  XARCH_DUMP_CYAN;
 }

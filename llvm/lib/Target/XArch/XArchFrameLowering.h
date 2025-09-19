@@ -7,7 +7,6 @@
 namespace llvm {
 
 class XArchFrameLowering : public TargetFrameLowering {
-
 public:
   explicit XArchFrameLowering()
       : TargetFrameLowering(TargetFrameLowering::StackGrowsDown, Align(4), 0) {
@@ -19,6 +18,7 @@ public:
   void emitEpilogue(MachineFunction &MF,
                     MachineBasicBlock &MBB) const override {}
   bool hasFPImpl(const MachineFunction &MF) const override { return false; }
+
 };
 
 } // namespace llvm

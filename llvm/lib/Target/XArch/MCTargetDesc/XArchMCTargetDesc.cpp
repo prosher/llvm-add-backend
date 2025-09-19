@@ -1,8 +1,10 @@
 #include "MCTargetDesc/XArchInfo.h"
+#include "MCTargetDesc/XArchInstPrinter.h"
 #include "MCTargetDesc/XArchMCAsmInfo.h"
 #include "TargetInfo/XArchTargetInfo.h"
 #include "XArch.h"
 #include "llvm/MC/MCDwarf.h"
+#include "llvm/MC/MCInstPrinter.h"
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/MC/MCSubtargetInfo.h"
@@ -52,6 +54,15 @@ static MCAsmInfo *createXArchAsmInfo(const MCRegisterInfo &MRI,
   return MAI;
 }
 
+static MCInstPrinter *createXArchInstPrinter(const Triple &T,
+                                             unsigned SyntaxVariant,
+                                             const MCAsmInfo &MAI,
+                                             const MCInstrInfo &MII,
+                                             const MCRegisterInfo &MRI) {
+  XARCH_DUMP_MAGENTA
+  return new XArchInstPrinter(MAI, MII, MRI);
+}
+
 extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeXArchTargetMC() {
   XARCH_DUMP_MAGENTA
 
@@ -61,4 +72,5 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeXArchTargetMC() {
   TargetRegistry::RegisterMCInstrInfo(TheXArchTarget, createXArchMCInstrInfo);
   TargetRegistry::RegisterMCSubtargetInfo(TheXArchTarget,
                                           createXArchMCSubtargetInfo);
+  TargetRegistry::RegisterMCInstPrinter(TheXArchTarget, createXArchInstPrinter);
 }
